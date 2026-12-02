@@ -422,7 +422,14 @@ if isempty(epiImage)
   gMLRDisplayEPI.c = mrCache('add',gMLRDisplayEPI.c,cacheStr,epiImage);
 end
 
-figure(gMLRDisplayEPI.fignum);
+% draw into the image figure without raising it, so the controls
+% dialog keeps focus while animating (figure() would steal focus
+% on every frame); recreate the figure only if it was closed
+if ishghandle(gMLRDisplayEPI.fignum)
+  set(0,'CurrentFigure',gMLRDisplayEPI.fignum);
+else
+  figure(gMLRDisplayEPI.fignum);
+end
 
 % now check if epiImage has multiple slices
 nSlice = size(epiImage,3);
